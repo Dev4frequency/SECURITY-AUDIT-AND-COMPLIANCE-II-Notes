@@ -1,0 +1,1139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Network Security - Complete Study Notes</title>
+    <style>
+        @media print {
+            body { margin: 0; }
+            .page-break { page-break-before: always; }
+        }
+        
+        body {
+            font-family: 'Georgia', 'Times New Roman', serif;
+            line-height: 1.6;
+            max-width: 210mm;
+            margin: 0 auto;
+            padding: 20mm;
+            color: #333;
+            background: #fff;
+        }
+        
+        h1 {
+            color: #1a365d;
+            border-bottom: 4px solid #2c5282;
+            padding-bottom: 10px;
+            margin-top: 30px;
+            font-size: 28px;
+        }
+        
+        h2 {
+            color: #2c5282;
+            margin-top: 25px;
+            font-size: 22px;
+            border-left: 5px solid #4299e1;
+            padding-left: 15px;
+        }
+        
+        h3 {
+            color: #2d3748;
+            margin-top: 20px;
+            font-size: 18px;
+        }
+        
+        .paragraph {
+            text-align: justify;
+            margin: 15px 0;
+            padding: 10px;
+            background: #f7fafc;
+            border-radius: 5px;
+        }
+        
+        ul {
+            margin: 10px 0;
+            padding-left: 30px;
+        }
+        
+        li {
+            margin: 8px 0;
+        }
+        
+        .question {
+            background: #edf2f7;
+            padding: 15px;
+            margin: 15px 0;
+            border-left: 4px solid #4299e1;
+            border-radius: 5px;
+        }
+        
+        .question strong {
+            color: #1a365d;
+        }
+        
+        .unit-header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 20px;
+            margin: 30px 0 20px 0;
+            border-radius: 10px;
+            text-align: center;
+        }
+        
+        .highlight {
+            background: #fef5e7;
+            padding: 2px 5px;
+            border-radius: 3px;
+        }
+        
+        .cover {
+            text-align: center;
+            padding: 100px 0;
+        }
+        
+        .cover h1 {
+            font-size: 42px;
+            border: none;
+            margin-bottom: 20px;
+        }
+        
+        .cover p {
+            font-size: 18px;
+            color: #666;
+        }
+    </style>
+</head>
+<body>
+    <!-- COVER PAGE -->
+    <div class="cover">
+        <h1>NETWORK SECURITY</h1>
+        <p style="font-size: 24px; margin: 20px 0;">Complete Study Notes</p>
+        <p>TCS 695 - Security Audit and Compliance</p>
+        <p style="margin-top: 60px;">Comprehensive Study Material</p>
+        <p>All Units Covered</p>
+    </div>
+    
+    <div class="page-break"></div>
+    
+    <!-- UNIT 1 -->
+    <div class="unit-header">
+        <h1 style="color: white; border: none; margin: 0;">UNIT 1 - INTRODUCTION TO NETWORK SECURITY</h1>
+    </div>
+    
+    <h2>1. OSI MODEL</h2>
+    <div class="paragraph">
+        <p>The OSI (Open Systems Interconnection) model is a universal reference model that explains how data travels across a network in seven structured layers. It was developed to standardize communication between different systems and vendors. Each layer performs a set of tasks and interacts only with the layer above and below it. The OSI model helps us understand where security controls like encryption, firewalls, IDS/IPS, and protocols operate. For example, encryption works at Layer 6, firewalls at Layer 3/4, and attacks like SQL Injection at Layer 7. Even though the OSI model is not used directly in real networks, it provides the foundation for understanding network design, security threats, vulnerabilities, and countermeasures.</p>
+    </div>
+    
+    <h3>OSI Layers</h3>
+    <ul>
+        <li><strong>Physical Layer (L1):</strong> Transmits raw bits (0s & 1s). Deals with cables, signals, voltage. Vulnerabilities: wire tapping, jamming.</li>
+        <li><strong>Data Link Layer (L2):</strong> Converts bits → frames. MAC addresses, ARP. Switches operate here. Vulnerabilities: MAC spoofing, ARP poisoning.</li>
+        <li><strong>Network Layer (L3):</strong> IP addressing, routing. Routers operate here. Attacks: IP Spoofing, DoS.</li>
+        <li><strong>Transport Layer (L4):</strong> Uses TCP/UDP. Port numbers (HTTP-80, DNS-53). Attacks: TCP SYN Flood.</li>
+        <li><strong>Session Layer (L5):</strong> Manages sessions & connections. Controls checkpoints & recovery.</li>
+        <li><strong>Presentation Layer (L6):</strong> Data formatting, encryption, compression. SSL/TLS partially works here.</li>
+        <li><strong>Application Layer (L7):</strong> User-interaction protocols: HTTP, SMTP, DNS. Attacks: SQL Injection, XSS, CSRF.</li>
+    </ul>
+    
+    <h2>2. TCP/IP MODEL</h2>
+    <div class="paragraph">
+        <p>The TCP/IP model is the practical, real-world model that the internet uses. It is simpler and more implementation-oriented compared to OSI. It contains only four layers but covers all aspects of networking—from physical transmission to web applications. TCP/IP enables communication between devices regardless of hardware or operating system. It provides core internet services such as routing (IP), reliable communication (TCP), fast streaming (UDP), and application support (HTTP, DNS). Security functions such as IPSec, SSL/TLS, and VPNs operate on TCP/IP layers.</p>
+    </div>
+    
+    <h3>TCP/IP Layers</h3>
+    <ul>
+        <li><strong>Network Interface Layer:</strong> Ethernet, ARP, Wi-Fi protocols. Contains physical + data link responsibilities.</li>
+        <li><strong>Internet Layer:</strong> Core protocol: IP. Handles routing & logical addressing. Other protocols: ICMP (ping), IGMP. Attack example: ICMP Flood.</li>
+        <li><strong>Transport Layer:</strong> TCP (connection-oriented), UDP (connectionless). Provides segmentation, reliability, retransmission.</li>
+        <li><strong>Application Layer:</strong> Protocols: HTTP, HTTPS, FTP, SMTP, DNS, SSH. Vulnerabilities: broken authentication, injection attacks.</li>
+    </ul>
+    
+    <h2>3. ITU SECURITY ARCHITECTURE</h2>
+    <div class="paragraph">
+        <p>The ITU-T X.800 Security Architecture defines a set of guidelines for securing communication systems. It distinguishes between security services (what needs to be protected) and security mechanisms (how to protect it). The architecture helps organizations build secure communication systems with clear objectives such as confidentiality, integrity, non-repudiation, and authentication. It ensures that security is not implemented randomly but follows a structured and consistent method across all systems.</p>
+    </div>
+    
+    <h3>Security Services</h3>
+    <ul>
+        <li><strong>Authentication:</strong> Verifies identity</li>
+        <li><strong>Access Control:</strong> Controls access to resources</li>
+        <li><strong>Integrity:</strong> Protects data from modification</li>
+        <li><strong>Confidentiality:</strong> Prevents unauthorized disclosure</li>
+        <li><strong>Non-repudiation:</strong> Prevents denial of actions</li>
+        <li><strong>Availability:</strong> Ensures systems are up and running</li>
+    </ul>
+    
+    <h3>Security Mechanisms</h3>
+    <ul>
+        <li>Encipherment (Encryption)</li>
+        <li>Digital Signatures</li>
+        <li>Access Control Mechanisms</li>
+        <li>Data Integrity Checks</li>
+        <li>Authentication Exchange</li>
+        <li>Audit Trails</li>
+    </ul>
+    
+    <h2>4. ZERO TRUST MODEL</h2>
+    <div class="paragraph">
+        <p>Zero Trust is a modern security model built around the principle "Never trust anything, verify everything." Traditional security models assumed internal networks were safe, but modern attacks like phishing, ransomware, and insider threats break that assumption. Zero Trust treats every user, device, application, and network request as potentially compromised. It requires continuous authentication, least-privilege access, device verification, application-level gating, and network segmentation. Zero Trust improves security posture by minimizing trust and validating continuously.</p>
+    </div>
+    
+    <h3>Zero Trust Key Principles</h3>
+    <ul>
+        <li>Never trust any user or device automatically</li>
+        <li>Continuous authentication & authorization</li>
+        <li>Use MFA (Multi-Factor Authentication)</li>
+        <li>Device posture checks (OS version, antivirus)</li>
+        <li>Micro-segmentation (small, secure zones)</li>
+        <li>Least Privilege Access</li>
+        <li>Logging & continuous monitoring</li>
+    </ul>
+    
+    <h2>5. LAN MANAGEMENT</h2>
+    <div class="paragraph">
+        <p>LAN (Local Area Network) management involves designing, configuring, maintaining, securing, and optimizing a network within a limited area such as a building or campus. A well-managed LAN ensures efficient communication, high availability, and robust security. LAN management must address IP allocation, switching, VLAN segmentation, access control, monitoring, and protection from internal threats.</p>
+    </div>
+    
+    <h3>LAN Management Topics</h3>
+    <ul>
+        <li>Switch configuration & port security</li>
+        <li>VLANs for segmentation</li>
+        <li>DHCP scope planning</li>
+        <li>IP addressing and subnetting</li>
+        <li>Spanning Tree Protocol (STP)</li>
+        <li>Wireless LAN management</li>
+        <li>Firewall & ACL configuration</li>
+        <li>Network monitoring: SNMP, logs</li>
+        <li>Preventing ARP poisoning, DHCP attacks</li>
+    </ul>
+    
+    <h2>6. OPERATING SYSTEM SECURITY BASICS</h2>
+    <div class="paragraph">
+        <p>Operating system security ensures that the underlying OS controlling applications, resources, and hardware functions remains protected from threats. This includes managing user credentials, applying patches, restricting harmful services, securing file systems, and monitoring system activity. Hardening an OS reduces its attack surface by disabling unnecessary functions and enforcing strong security policies.</p>
+    </div>
+    
+    <h3>OS Security Elements</h3>
+    <ul>
+        <li>User & group management</li>
+        <li>Role-based access control (RBAC)</li>
+        <li>File permissions (read/write/execute)</li>
+        <li>Patch updates</li>
+        <li>System firewall configuration</li>
+        <li>Hardening measures</li>
+        <li>Logging & monitoring</li>
+        <li>Anti-malware protections</li>
+    </ul>
+    
+    <h2>7. WEB SECURITY BASICS</h2>
+    <div class="paragraph">
+        <p>Web security refers to securing web applications, servers, and communications against cyberattacks. Since web applications interact with users, databases, and third-party systems, they are the top target of hackers. Common attacks such as SQL Injection, XSS, and CSRF exploit weak validation, improper configurations, or insecure cookies. Modern web security focuses on input sanitization, secure authentication, HTTPS, and OWASP standards.</p>
+    </div>
+    
+    <h3>Common Attacks</h3>
+    <ul>
+        <li>SQL Injection</li>
+        <li>XSS (Cross-Site Scripting)</li>
+        <li>CSRF (Cross-Site Request Forgery)</li>
+        <li>Cookie theft</li>
+        <li>Broken authentication</li>
+        <li>Broken access control</li>
+    </ul>
+    
+    <h3>Prevention Methods</h3>
+    <ul>
+        <li>Server-side validation</li>
+        <li>Parameterized SQL queries</li>
+        <li>Using HTTPS/TLS</li>
+        <li>Authentication tokens</li>
+        <li>Secure cookies (HttpOnly, SameSite)</li>
+        <li>CSP Headers</li>
+    </ul>
+    
+    <h2>8. DIGITAL SIGNATURE</h2>
+    <div class="paragraph">
+        <p>A digital signature is a cryptographic method used to ensure the authenticity, integrity, and non-repudiation of a digital message. It is created using a sender's private key and verified using the corresponding public key. It ensures the message was not altered and truly came from the intended sender. Digital signatures are widely used in e-commerce, government documents, software signing, and certificates.</p>
+    </div>
+    
+    <h3>Working Process</h3>
+    <ul>
+        <li>Sender generates a hash of the message</li>
+        <li>Hash is encrypted using private key</li>
+        <li>Receiver decrypts hash using public key</li>
+        <li>If matched, message is authentic</li>
+    </ul>
+    
+    <h2>9. DIGITAL CERTIFICATE</h2>
+    <div class="paragraph">
+        <p>A digital certificate is an electronic identity document issued by a trusted Certificate Authority (CA). It binds a public key with the identity of an organization, website, or person. Certificates are essential for HTTPS communication and verifying authenticity of servers on the internet.</p>
+    </div>
+    
+    <h3>Contents of Certificate</h3>
+    <ul>
+        <li>Public Key</li>
+        <li>Name of owner</li>
+        <li>Validity period</li>
+        <li>CA signature</li>
+        <li>Serial number</li>
+        <li>Algorithm details</li>
+    </ul>
+    
+    <h2>10. PKI BASICS</h2>
+    <div class="paragraph">
+        <p>Public Key Infrastructure (PKI) provides the set of technologies, policies, and procedures needed to manage digital certificates and public/private keys. PKI enables secure communication on the internet through authentication, encryption, and digital signatures. It includes certificate creation, distribution, renewal, and revocation.</p>
+    </div>
+    
+    <h3>PKI Components</h3>
+    <ul>
+        <li><strong>CA:</strong> Issues certificates</li>
+        <li><strong>RA:</strong> Verifies user identity</li>
+        <li>Certificate Repository</li>
+        <li><strong>CRL/OCSP:</strong> Revocation checking</li>
+        <li>Users/Servers</li>
+    </ul>
+    
+    <h2>11. SSL/TLS BASICS</h2>
+    <div class="paragraph">
+        <p>TLS (Transport Layer Security) is the standard protocol for securing data transferred between a client (browser) and a server. TLS uses encryption, authentication, and integrity checks to ensure secure communication. It prevents eavesdropping, tampering, or impersonation attacks. TLS handshake negotiates encryption algorithms, verifies certificates, and establishes shared keys.</p>
+    </div>
+    
+    <h3>TLS Handshake Steps</h3>
+    <ul>
+        <li>Client sends supported encryption methods</li>
+        <li>Server sends certificate</li>
+        <li>Client verifies certificate</li>
+        <li>Key exchange</li>
+        <li>Encrypted session begins</li>
+    </ul>
+    
+    <h2>Unit 1 - Important Questions</h2>
+    <div class="question">
+        <strong>Q1. Explain the OSI model with its security relevance.</strong>
+        <p>Answer: Define all 7 layers, explain their functions, mention security protocols/attacks at each layer.</p>
+    </div>
+    
+    <div class="question">
+        <strong>Q2. Differentiate between OSI and TCP/IP.</strong>
+        <p>Answer: OSI has 7 layers (theoretical), TCP/IP has 4 layers (practical). OSI is a reference model, TCP/IP is used in real networks.</p>
+    </div>
+    
+    <div class="question">
+        <strong>Q3. What are the security services defined in ITU X.800?</strong>
+        <p>Answer: Authentication, Access Control, Integrity, Confidentiality, Non-repudiation, Availability.</p>
+    </div>
+    
+    <div class="question">
+        <strong>Q4. Explain Zero Trust Architecture.</strong>
+        <p>Answer: Never trust, always verify. Continuous authentication, least privilege, micro-segmentation, MFA.</p>
+    </div>
+    
+    <div class="question">
+        <strong>Q5. What is a digital signature? Explain its working.</strong>
+        <p>Answer: Cryptographic method using private key encryption and public key verification. Ensures authenticity, integrity, non-repudiation.</p>
+    </div>
+    
+    <div class="question">
+        <strong>Q6. What is PKI and why is it important?</strong>
+        <p>Answer: Framework for managing certificates and keys. Components: CA, RA, certificate repository, CRL. Enables secure internet communication.</p>
+    </div>
+    
+    <div class="question">
+        <strong>Q7. Explain SSL/TLS handshake.</strong>
+        <p>Answer: Client hello → Server certificate → Verification → Key exchange → Encrypted session.</p>
+    </div>
+    
+    <div class="page-break"></div>
+    
+    <!-- UNIT 2 -->
+    <div class="unit-header">
+        <h1 style="color: white; border: none; margin: 0;">UNIT 2 - SECURED NETWORK COMMUNICATION</h1>
+    </div>
+    
+    <h2>1. FIREWALLS</h2>
+    <div class="paragraph">
+        <p>A firewall is a network security device that monitors, filters, and controls incoming and outgoing traffic based on predefined rules. It acts as a barrier between a trusted internal network and untrusted external networks (like the internet). Firewalls enforce Access Control, ensuring that only allowed traffic can enter or exit the network. They protect systems from unauthorized access, malware, DoS attacks, and internal misuse. A firewall can function at different OSI layers, and its capability depends on its type—packet filtering, stateful, proxy, or NGFW. Modern firewalls also inspect content, block malicious domains, detect intrusions, and provide application-level control.</p>
+    </div>
+    
+    <h3>Firewall Key Functions</h3>
+    <ul>
+        <li>Packet filtering</li>
+        <li>Blocking unauthorized access</li>
+        <li>Monitoring traffic</li>
+        <li>Enforcing security policy</li>
+        <li>Logging & auditing</li>
+        <li>Application filtering</li>
+        <li>Malware/Threat detection (NGFW)</li>
+    </ul>
+    
+    <h2>2. TYPES OF FIREWALLS</h2>
+    
+    <h3>a) Packet Filtering Firewall</h3>
+    <div class="paragraph">
+        <p>Works at OSI Layer 3/4. It checks IP addresses, port numbers, and protocols. Fast but not secure because it cannot inspect payload.</p>
+    </div>
+    
+    <h3>b) Stateful Inspection Firewall</h3>
+    <div class="paragraph">
+        <p>Maintains a state table of active connections. Checks packet history + rule matching. More secure than simple packet filters.</p>
+    </div>
+    
+    <h3>c) Application Proxy Firewall</h3>
+    <div class="paragraph">
+        <p>Works at Layer 7. Acts as an intermediary between client and server. Inspects content deeply (HTTP, DNS, FTP). Slower but very secure.</p>
+    </div>
+    
+    <h3>d) Next-Generation Firewall (NGFW)</h3>
+    <div class="paragraph">
+        <p>The most advanced type. Includes Deep Packet Inspection, IDS/IPS, malware protection, application control, and SSL inspection.</p>
+    </div>
+    
+    <h2>3. INTRUSION DETECTION SYSTEM (IDS)</h2>
+    <div class="paragraph">
+        <p>An IDS monitors network traffic or system activities to detect suspicious behavior and possible attacks. It does not block traffic; it only alerts. IDS works similarly to a security alarm system. It detects anomalies, known attack patterns, policy violations, and unusual traffic.</p>
+    </div>
+    
+    <h3>IDS Characteristics</h3>
+    <ul>
+        <li>Passive monitoring</li>
+        <li>Generates alerts</li>
+        <li>Helps forensic analysis</li>
+        <li>Cannot stop attacks itself</li>
+    </ul>
+    
+    <h2>4. INTRUSION PREVENTION SYSTEM (IPS)</h2>
+    <div class="paragraph">
+        <p>IPS is the advanced version of IDS. It not only detects but prevents/blocks malicious traffic automatically. IPS is placed inline between network devices. It analyzes traffic and drops or modifies packets immediately.</p>
+    </div>
+    
+    <h3>IPS Capabilities</h3>
+    <ul>
+        <li>Active prevention</li>
+        <li>Packet dropping</li>
+        <li>Connection termination</li>
+        <li>Malicious pattern blocking</li>
+        <li>Can stop DoS/DDoS attacks</li>
+    </ul>
+    
+    <h2>5. IDS TYPES: NETWORK-BASED vs HOST-BASED</h2>
+    
+    <h3>Network-Based IDS (NIDS)</h3>
+    <div class="paragraph">
+        <p>Placed at strategic network points. Monitors traffic of entire networks. Cannot see encrypted traffic.</p>
+    </div>
+    
+    <h3>Host-Based IDS (HIDS)</h3>
+    <div class="paragraph">
+        <p>Installed on individual systems. Monitors system logs, kernel activity, file integrity. Detects insider threats effectively.</p>
+    </div>
+    
+    <h2>6. SIGNATURE-BASED vs ANOMALY-BASED DETECTION</h2>
+    
+    <h3>Signature-Based IDS/IPS</h3>
+    <div class="paragraph">
+        <p>Matches traffic with known attack signatures. Similar to antivirus detection. Fast, accurate for known attacks but cannot detect new attacks.</p>
+    </div>
+    
+    <h3>Anomaly-Based IDS/IPS</h3>
+    <div class="paragraph">
+        <p>Learns normal behavior of network/system. Flags deviations from normal patterns. Can detect zero-day attacks but may generate false positives.</p>
+    </div>
+    
+    <h2>7. VIRTUAL PRIVATE NETWORK (VPN)</h2>
+    <div class="paragraph">
+        <p>A VPN creates a secure, encrypted tunnel between a user and a remote server or network. It ensures privacy over public networks (like the internet). VPNs use strong encryption algorithms, authentication, and tunneling protocols to protect data. They are used for remote access, company site connections, and bypassing geographic restrictions.</p>
+    </div>
+    
+    <h3>VPN Key Features</h3>
+    <ul>
+        <li>Encrypted communication</li>
+        <li>Confidentiality + integrity</li>
+        <li>Secure remote work</li>
+        <li>Site-to-site secure connection</li>
+        <li>Uses IPSec or SSL/TLS</li>
+    </ul>
+    
+    <h2>8. TYPES OF VPNs</h2>
+    
+    <h3>a) Site-to-Site VPN</h3>
+    <div class="paragraph">
+        <p>Connects two physical office locations. Used in organizations with multiple branches.</p>
+    </div>
+    
+    <h3>b) Remote Access VPN</h3>
+    <div class="paragraph">
+        <p>Used by employees working from home. Connects an individual device to corporate network.</p>
+    </div>
+    
+    <h3>c) Extranet VPN</h3>
+    <div class="paragraph">
+        <p>Connects business partners securely. Used for B2B communication.</p>
+    </div>
+    
+    <h2>9. VPN PROTOCOLS</h2>
+    
+    <h3>a) IPSec</h3>
+    <div class="paragraph">
+        <p>Most used for secure tunnels. Provides confidentiality, integrity, authentication. Two modes: Tunnel mode & Transport mode.</p>
+    </div>
+    
+    <h3>b) SSL/TLS VPN</h3>
+    <div class="paragraph">
+        <p>Works on HTTPS (port 443). Best for remote access users. Uses browser-based access.</p>
+    </div>
+    
+    <h3>c) PPTP</h3>
+    <div class="paragraph">
+        <p>Old, insecure. Obsolete due to weak encryption.</p>
+    </div>
+    
+    <h3>d) L2TP</h3>
+    <div class="paragraph">
+        <p>Usually combined with IPSec. Provides tunneling + security.</p>
+    </div>
+    
+    <h2>10. IPSEC</h2>
+    <div class="paragraph">
+        <p>IPSec is a suite of protocols used to secure IP communication. It works at Layer 3 and protects all IP packets. IPSec uses AH (Authentication Header) for integrity + authentication and ESP (Encapsulating Security Payload) for encryption + integrity. IPSec is widely used in site-to-site and remote-access VPNs.</p>
+    </div>
+    
+    <h3>Modes</h3>
+    <ul>
+        <li><strong>Transport Mode:</strong> Secures only the payload (used for host-to-host)</li>
+        <li><strong>Tunnel Mode:</strong> Secures entire IP packet (used for VPNs)</li>
+    </ul>
+    
+    <h2>11. SSL/TLS IN NETWORK SECURITY</h2>
+    <div class="paragraph">
+        <p>SSL/TLS encrypts sessions between clients and servers. Used in HTTPS, secure VPNs, email security, and secure chat systems.</p>
+    </div>
+    
+    <h3>Benefits</h3>
+    <ul>
+        <li>Protection against MITM</li>
+        <li>Prevents eavesdropping</li>
+        <li>Verifies server identity</li>
+        <li>Data integrity & confidentiality</li>
+    </ul>
+    
+    <h2>12. HOW FIREWALL + IDS + IPS + VPN WORK TOGETHER</h2>
+    <div class="paragraph">
+        <p>In real-world deployment, these technologies work together to provide defense in depth. The firewall blocks unauthorized traffic, IDS monitors and alerts about threats, IPS blocks threats actively, and VPN ensures secure encrypted communication. Together they provide the strongest cyber protection strategy.</p>
+    </div>
+    
+    <h2>Unit 2 - Important Questions</h2>
+    <div class="question">
+        <strong>Q1. What is a Firewall? Explain its types.</strong>
+        <p>Answer: Network security device. Types: Packet filtering, Stateful, Proxy, NGFW.</p>
+    </div>
+    
+    <div class="question">
+        <strong>Q2. Differentiate between IDS and IPS.</strong>
+        <p>Answer: IDS detects and alerts. IPS detects and prevents/blocks.</p>
+    </div>
+    
+    <div class="question">
+        <strong>Q3. What is the difference between NIDS and HIDS?</strong>
+        <p>Answer: NIDS monitors network traffic. HIDS monitors individual host systems.</p>
+    </div>
+    
+    <div class="question">
+        <strong>Q4. Explain signature-based and anomaly-based detection.</strong>
+        <p>Answer: Signature-based matches known patterns. Anomaly-based detects deviations from normal behavior.</p>
+    </div>
+    
+    <div class="question">
+        <strong>Q5. Explain VPN. What are its types?</strong>
+        <p>Answer: Encrypted tunnel. Types: Site-to-Site, Remote Access, Extranet VPN.</p>
+    </div>
+    
+    <div class="question">
+        <strong>Q6. What is IPSec? Explain AH and ESP.</strong>
+        <p>Answer: Protocol suite for IP security. AH provides authentication, ESP provides encryption.</p>
+    </div>
+    
+    <div class="question">
+        <strong>Q7. What is the difference between SSL VPN and IPSec VPN?</strong>
+        <p>Answer: SSL VPN uses HTTPS (browser-based). IPSec VPN uses IPSec protocol (client software required).</p>
+    </div>
+    
+    <div class="question">
+        <strong>Q8. Explain how Firewall, IDS, IPS work together.</strong>
+        <p>Answer: Firewall filters traffic, IDS monitors, IPS blocks threats. Together provide layered security (defense in depth).</p>
+    </div>
+    
+    <div class="page-break"></div>
+    
+    <!-- UNIT 3 -->
+    <div class="unit-header">
+        <h1 style="color: white; border: none; margin: 0;">UNIT 3 - WIRELESS SECURITY</h1>
+    </div>
+    
+    <h2>1. IEEE 802.11</h2>
+    <div class="paragraph">
+        <p>IEEE 802.11 is the globally accepted standard for Wireless Local Area Networks (WLANs). It defines how wireless communication occurs between devices (Wi-Fi). The 802.11 standard includes specifications for radio frequencies, modulation techniques, authentication, encryption, and overall wireless network operation. Over time, multiple versions have been developed (802.11a/b/g/n/ac/ax), each improving speed, range, and security. Wireless networks operate using two modes — infrastructure mode (using Access Points) and ad-hoc mode (device-to-device communication without AP).</p>
+    </div>
+    
+    <h3>802.11 Key Features</h3>
+    <ul>
+        <li>Defines Wi-Fi communication</li>
+        <li>Specifies frequencies (2.4 GHz, 5 GHz, 6 GHz)</li>
+        <li>Covers MAC & PHY layer operations</li>
+        <li>Supports multiple WLAN modes: infrastructure & ad-hoc</li>
+        <li>Provides standards for authentication & encryption</li>
+        <li>Variants include 802.11a/b/g/n/ac/ax</li>
+    </ul>
+    
+    <h2>2. WIRELESS LAN (WLAN) OVERVIEW</h2>
+    <div class="paragraph">
+        <p>A Wireless LAN allows devices to connect to a network using radio waves instead of cables. WLANs use Access Points (APs) that broadcast signals, enabling laptops, mobiles, and IoT devices to connect. WLANs are easy to deploy, flexible, and cost-effective, but they introduce unique threats such as unauthorized access, rogue APs, eavesdropping, and signal interception. To secure WLANs, mechanisms like authentication, encryption, and intrusion monitoring are essential.</p>
+    </div>
+    
+    <h3>WLAN Components</h3>
+    <ul>
+        <li><strong>Access Point (AP):</strong> Central wireless transmitter</li>
+        <li><strong>Wireless Clients:</strong> Devices such as phones/laptops</li>
+        <li><strong>Distribution System:</strong> Back-end wired network</li>
+        <li><strong>Wireless Controller:</strong> Manages APs centrally (enterprise networks)</li>
+    </ul>
+    
+    <h3>WLAN Operation Modes</h3>
+    <ul>
+        <li><strong>Infrastructure Mode:</strong> Using AP (most common)</li>
+        <li><strong>Ad-hoc Mode:</strong> Peer-to-peer wireless network</li>
+    </ul>
+    
+    <h2>3. WI-FI SECURITY EVOLUTION (WEP → WPA → WPA2 → WPA3)</h2>
+    
+    <h3>3.1 WEP (Wired Equivalent Privacy)</h3>
+    <div class="paragraph">
+        <p>WEP was the first security mechanism in Wi-Fi but is now obsolete because it uses weak encryption (RC4) and predictable keys. Attackers can crack WEP in minutes using tools like Aircrack-ng. It provides almost no real protection today.</p>
+    </div>
+    
+    <h3>WEP Weaknesses</h3>
+    <ul>
+        <li>Uses RC4 (weak cipher)</li>
+        <li>Key reuse makes it predictable</li>
+        <li>Easily crackable</li>
+        <li>No protection against replay attacks</li>
+        <li>No per-device encryption</li>
+    </ul>
+    
+    <h3>3.2 WPA (Wi-Fi Protected Access)</h3>
+    <div class="paragraph">
+        <p>WPA was introduced as an improvement over WEP. It uses TKIP (Temporal Key Integrity Protocol), which dynamically changes keys for each packet. But TKIP still inherits some flaws of RC4 encryption, making WPA also deprecated.</p>
+    </div>
+    
+    <h3>WPA Features</h3>
+    <ul>
+        <li>Uses TKIP dynamic keys</li>
+        <li>Stronger than WEP</li>
+        <li>Backward compatible with older devices</li>
+    </ul>
+    
+    <h3>WPA Weakness</h3>
+    <ul>
+        <li>Still uses RC4 internally</li>
+        <li>Vulnerable to dictionary attacks</li>
+        <li>Not recommended for modern networks</li>
+    </ul>
+    
+    <h3>3.3 WPA2</h3>
+    <div class="paragraph">
+        <p>WPA2 is the most widely used Wi-Fi security standard. It introduced AES-based CCMP encryption, which is extremely strong. WPA2 exists in two modes: WPA2-Personal (Pre-shared Key) and WPA2-Enterprise (RADIUS authentication). However, WPA2-PSK can be attacked using brute-force if the Wi-Fi password is weak.</p>
+    </div>
+    
+    <h3>WPA2 Features</h3>
+    <ul>
+        <li>AES-CCMP encryption</li>
+        <li>Integrity + confidentiality</li>
+        <li>Enterprise support</li>
+        <li>Resistant to WEP/WPA attacks</li>
+    </ul>
+    
+    <h3>WPA2 Weakness</h3>
+    <ul>
+        <li>Vulnerable to KRACK attack (Key Reinstallation Attack)</li>
+        <li>Still depends on strong password</li>
+    </ul>
+    
+    <h3>3.4 WPA3</h3>
+    <div class="paragraph">
+        <p>WPA3 is the latest Wi-Fi security protocol. It improves on WPA2 by introducing SAE (Simultaneous Authentication of Equals), which protects even weak passwords and provides forward secrecy. WPA3 also includes protections against brute-force attacks and stronger encryption.</p>
+    </div>
+    
+    <h3>WPA3 Features</h3>
+    <ul>
+        <li>SAE handshake (Dragonfly protocol)</li>
+        <li>Protection from offline dictionary attacks</li>
+        <li>Forward secrecy</li>
+        <li>192-bit encryption (WPA3-Enterprise)</li>
+        <li>Enhanced open networks with Opportunistic Wireless Encryption (OWE)</li>
+    </ul>
+    
+    <h2>4. WIRELESS INTRUSION PREVENTION SYSTEM (WIPS)</h2>
+    <div class="paragraph">
+        <p>WIPS is a specialized system designed to detect and block wireless threats. While IDS/IPS protects wired networks, WIPS focuses on wireless-specific attacks like rogue access points, evil twin APs, deauthentication attacks, MAC spoofing, and eavesdropping. WIPS continuously scans radio frequencies, analyzes Wi-Fi traffic, and automatically prevents unauthorized devices or malicious activity.</p>
+    </div>
+    
+    <h3>WIPS Functions</h3>
+    <ul>
+        <li>Detect rogue access points</li>
+        <li>Identify evil twin (fraud AP) attacks</li>
+        <li>Detect deauth/disassociation attacks</li>
+        <li>Monitor RF spectrum for anomalies</li>
+        <li>Prevent unauthorized Wi-Fi connections</li>
+        <li>Block MAC-spoofing devices</li>
+    </ul>
+    
+    <h2>5. WIRELESS ATTACKS</h2>
+    
+    <h3>1. Evil Twin Attack</h3>
+    <div class="paragraph">
+        <p>Attacker creates a fake AP to steal user credentials.</p>
+    </div>
+    
+    <h3>2. Deauthentication Attack</h3>
+    <div class="paragraph">
+        <p>Disconnects users from Wi-Fi. Used in hacking WPA/WPA2.</p>
+    </div>
+    
+    <h3>3. War Driving</h3>
+    <div class="paragraph">
+        <p>Searching for open Wi-Fi networks using a moving vehicle.</p>
+    </div>
+    
+    <h3>4. Packet Sniffing</h3>
+    <div class="paragraph">
+        <p>Capturing packets to steal unencrypted data.</p>
+    </div>
+    
+    <h2>Unit 3 - Important Questions</h2>
+    <div class="question">
+        <strong>Q1. Explain IEEE 802.11 standard in detail.</strong>
+        <p>Answer: Define Wi-Fi, MAC/PHY layers, frequency bands, WLAN modes, variants (a/b/g/n/ac/ax).</p>
+    </div>
+    
+    <div class="question">
+        <strong>Q2. What are WPA, WPA2, and WPA3? Explain differences.</strong>
+        <p>Answer: Encryption types (TKIP vs AES vs SAE), weaknesses, features.</p>
+    </div>
+    
+    <div class="question">
+        <strong>Q3. What is Wireless LAN? Explain its architecture.</strong>
+        <p>Answer: Access Point, SSID, channels, DS, clients.</p>
+    </div>
+    
+    <div class="question">
+        <strong>Q4. Differentiate between WEP, WPA, WPA2, and WPA3.</strong>
+        <p>Answer: Compare encryption methods, security levels, vulnerabilities.</p>
+    </div>
+    
+    <div class="question">
+        <strong>Q5. What is WIPS? Explain its functions.</strong>
+        <p>Answer: Wireless IPS. Detects rogue APs, evil twins, deauth attacks, monitors RF spectrum.</p>
+    </div>
+    
+    <div class="question">
+        <strong>Q6. Explain wireless threats like Evil Twin and Deauthentication Attack.</strong>
+        <p>Answer: Evil twin creates fake AP. Deauth disconnects users from legitimate AP.</p>
+    </div>
+    
+    <div class="page-break"></div>
+    
+    <!-- UNIT 4 -->
+    <div class="unit-header">
+        <h1 style="color: white; border: none; margin: 0;">UNIT 4 - IDENTITY & ACCESS MANAGEMENT (IAM)</h1>
+    </div>
+    
+    <h2>1. INTRODUCTION TO IAM</h2>
+    <div class="paragraph">
+        <p>Identity and Access Management (IAM) is a core component of cybersecurity that ensures the right individuals get the right level of access to the right resources at the right time. IAM solutions help organizations manage digital identities of users, devices, services, and applications. It provides mechanisms for user authentication, authorization, and access control. IAM prevents unauthorized access, ensures accountability, and supports compliance with global security standards. Modern IAM frameworks integrate advanced concepts like biometrics, multi-factor authentication (MFA), and Single-Sign-On (SSO) to improve user experience and enhance security.</p>
+    </div>
+    
+    <h3>Key Points</h3>
+    <ul>
+        <li>IAM = managing users + authentication + authorization</li>
+        <li>Ensures correct access levels</li>
+        <li>Prevents unauthorized access</li>
+        <li>Supports security policies & compliance</li>
+        <li>Includes technologies like MFA, SSO, OAuth, biometrics</li>
+        <li>Used across cloud, enterprise, mobile, and remote access</li>
+    </ul>
+    
+    <h2>2. IDENTITY MANAGEMENT</h2>
+    <div class="paragraph">
+        <p>Identity Management focuses on maintaining the complete identity lifecycle of every user: from account creation, verification, assigning roles and permissions, monitoring activity, to account deletion. It defines how identities are created, maintained, and secured across an organization. Identity Management helps avoid redundant accounts, permissions creep, and unauthorized access. A well-implemented identity lifecycle reduces attack surface and strengthens organizational security.</p>
+    </div>
+    
+    <h3>Key Points</h3>
+    <ul>
+        <li>Deals with user identities throughout their lifecycle</li>
+        <li>Includes onboarding → provisioning → modification → de-provisioning</li>
+        <li>Reduces dormant accounts and privilege misuse</li>
+        <li>Ensures consistency and security of identity information</li>
+    </ul>
+    
+    <h2>3. ACCESS MANAGEMENT</h2>
+    <div class="paragraph">
+        <p>Access Management determines what users can do after they authenticate. It enforces authorization policies, access control models, and rules such as least privilege or role-based access control (RBAC). Access management tools handle user session control, access tokens, privilege escalation restrictions, and monitoring. Modern systems integrate with directories like Active Directory and cloud IAM to provide centralized access enforcement.</p>
+    </div>
+    
+    <h3>Key Points</h3>
+    <ul>
+        <li>Post-authentication control</li>
+        <li>Defines permissions and access levels</li>
+        <li>Uses RBAC, ABAC, PBAC models</li>
+        <li>Enforces least privilege</li>
+        <li>Handles session monitoring, privilege restrictions</li>
+    </ul>
+    
+    <h2>4. PRIVILEGED ACCESS MANAGEMENT (PAM)</h2>
+    <div class="paragraph">
+        <p>Privileged Access Management controls accounts with elevated permissions like system admins, database admins, network admins, and service accounts. These accounts pose serious threats when compromised. PAM provides centralized monitoring of privileged sessions, password vaulting, approval workflows, audit logs, and time-bound access. This reduces the chance of insider threats and external attacks that target high-privilege credentials.</p>
+    </div>
+    
+    <h3>Key Points</h3>
+    <ul>
+        <li>Manages high-privilege accounts</li>
+        <li>Prevents misuse or unauthorized escalation</li>
+        <li>Includes password vaults, session monitoring</li>
+        <li>Provides just-in-time (JIT) access</li>
+        <li>Essential for compliance frameworks like HIPAA, PCI DSS</li>
+    </ul>
+    
+    <h2>5. IDM (IDENTITY LIFECYCLE MANAGEMENT)</h2>
+    <div class="paragraph">
+        <p>Identity Lifecycle Management covers all stages of a user's identity from creation to deletion. This includes registration, proofing, validation, password management, periodic access review, and revocation. Lifecycle management ensures no unused or orphaned accounts exist, which could otherwise become entry points for cyber attackers. Identity lifecycle helps maintain accurate identities and permissions across systems.</p>
+    </div>
+    
+    <h3>Key Stages</h3>
+    <ul>
+        <li>Create → Validate → Use → Modify → Terminate</li>
+        <li>Includes periodic access certification</li>
+        <li>Eliminates orphan accounts</li>
+        <li>Ensures user details stay up-to-date</li>
+        <li>Enhances compliance and audit readiness</li>
+    </ul>
+    
+    <h2>6. REGISTRATION, PROOFING, AND ESTABLISHMENT OF IDENTITY</h2>
+    <div class="paragraph">
+        <p>Identity registration is the first step in IAM where a new user provides required information. Identity proofing verifies that the user is real using government IDs, biometrics, phone verification, or email validation. Establishment of identity ensures the user is legitimate and not a fake or duplicate profile. This step is crucial especially for banking, healthcare, universities, and enterprise applications.</p>
+    </div>
+    
+    <h3>Key Points</h3>
+    <ul>
+        <li>Registration = user details collected</li>
+        <li>Proofing = identity verification</li>
+        <li>Methods: OTP, biometrics, KYC, ID documents</li>
+        <li>Ensures accurate and trustworthy identities</li>
+    </ul>
+    
+    <h2>7. DIRECTORY SERVICES</h2>
+    <div class="paragraph">
+        <p>Directory services store and manage identity information in a structured hierarchy. These services provide centralized storage for user credentials, policies, and attributes. LDAP (Lightweight Directory Access Protocol) and Active Directory are the most widely used directory systems. Directory services enable organizations to authenticate users, manage groups, enforce policies, and integrate applications with IAM.</p>
+    </div>
+    
+    <h3>Key Points</h3>
+    <ul>
+        <li>Centralized user identity database</li>
+        <li>LDAP & Active Directory most common</li>
+        <li>Stores users, groups, privileges</li>
+        <li>Used for SSO, authentication, policy enforcement</li>
+    </ul>
+    
+    <h2>8. TRADITIONAL VS HYBRID MODERN APPLICATION ARCHITECTURE</h2>
+    <div class="paragraph">
+        <p>Traditional IAM worked in on-premise infrastructure using Active Directory or LDAP servers. With cloud adoption, modern IAM uses hybrid architecture combining cloud IAM (Azure AD, AWS IAM, Google IAM) with on-prem systems. Hybrid IAM supports modern authentication methods, cloud-based SSO, and mobile/remote access. It provides automated provisioning, advanced MFA, and better scalability.</p>
+    </div>
+    
+    <h3>Key Points</h3>
+    <ul>
+        <li>Traditional = on-premise only</li>
+        <li>Modern = cloud + on-prem hybrid</li>
+        <li>Supports OAuth, SAML, OpenID Connect</li>
+        <li>Offers cloud SSO and automated provisioning</li>
+        <li>More scalable and flexible</li>
+    </ul>
+    
+    <h2>9. ACCESS MANAGEMENT – FACTORS OF AUTHENTICATION</h2>
+    <div class="paragraph">
+        <p>Authentication factors verify a user's identity. These are categorized into: Something the user knows (passwords), Something the user has (smart card, OTP), Something the user is (biometrics). More factors = stronger authentication. Multi-factor authentication (MFA) uses two or more factors to protect against credential theft.</p>
+    </div>
+    
+    <h3>Three Factors</h3>
+    <ul>
+        <li><strong>Knowledge factor:</strong> Passwords, PINs</li>
+        <li><strong>Possession factor:</strong> OTP tokens, smart cards</li>
+        <li><strong>Inherence factor:</strong> Fingerprint, face, iris</li>
+        <li>MFA = 2 or more factors combined</li>
+    </ul>
+    
+    <h2>10. SINGLE / MULTI-FACTOR AUTHENTICATION (SFA/MFA)</h2>
+    <div class="paragraph">
+        <p>SFA uses only one method of authentication, typically a password. MFA adds extra layers such as OTP, biometrics, or security keys. MFA greatly reduces the chances of unauthorized access even if passwords are compromised. Many organizations enforce mandatory MFA due to rising phishing and ransomware attacks.</p>
+    </div>
+    
+    <h3>Key Points</h3>
+    <ul>
+        <li>SFA = single method (password)</li>
+        <li>MFA = multiple methods</li>
+        <li>Example: password + OTP + fingerprint</li>
+        <li>Strong protection against phishing</li>
+    </ul>
+    
+    <h2>11. ACCOUNTABILITY</h2>
+    <div class="paragraph">
+        <p>Accountability ensures every user action can be traced back to a specific identity. This is achieved through logging, monitoring, unique IDs, and audit trails. Accountability helps detect misuse, investigate incidents, and prove compliance. It ensures that no action is performed anonymously within critical systems.</p>
+    </div>
+    
+    <h3>Key Points</h3>
+    <ul>
+        <li>Tracks user actions</li>
+        <li>Uses logging and audit trails</li>
+        <li>Helps investigation & compliance</li>
+        <li>Ensures non-repudiation (user cannot deny their action)</li>
+    </ul>
+    
+    <h2>12. SESSION MANAGEMENT</h2>
+    <div class="paragraph">
+        <p>Session management controls a user's session after authentication. It includes session timeout, token-based sessions, automatic logout, session ID rotation, and protection against session hijacking or fixation attacks. Proper session management is essential for secure web applications and IAM systems.</p>
+    </div>
+    
+    <h3>Key Points</h3>
+    <ul>
+        <li>Manages user state after login</li>
+        <li>Includes timeouts, auto-logout</li>
+        <li>Prevents session hijacking</li>
+        <li>Uses secure tokens & cookies</li>
+    </ul>
+    
+    <h2>Unit 4 - Important Questions</h2>
+    <div class="question">
+        <strong>Q1. What is IAM? Explain its importance.</strong>
+        <p>Answer: IAM is a framework for managing digital identities and controlling access to critical resources. It ensures the right users get the right access at the right time. IAM is crucial for preventing unauthorized access, maintaining data security, ensuring compliance, and reducing insider threat risks.</p>
+    </div>
+    
+    <div class="question">
+        <strong>Q2. What is Privileged Access Management (PAM)?</strong>
+        <p>Answer: PAM manages accounts with elevated privileges like admins. It includes password vaulting, session monitoring, least privilege enforcement, and just-in-time access. PAM reduces the risk of misuse of high-privilege credentials.</p>
+    </div>
+    
+    <div class="question">
+        <strong>Q3. Explain Identity Lifecycle Management.</strong>
+        <p>Answer: It covers the entire life of a user account from creation, proofing, provisioning, modification, review, and de-provisioning. It ensures minimal privilege, reduces orphan accounts, and improves security posture.</p>
+    </div>
+    
+    <div class="question">
+        <strong>Q4. Difference between SFA and MFA.</strong>
+        <p>Answer: SFA uses single method (only password). MFA uses two or more factors (password + OTP/biometrics). MFA is far more secure.</p>
+    </div>
+    
+    <div class="question">
+        <strong>Q5. What are the three authentication factors?</strong>
+        <p>Answer: 1) Something you know (Password), 2) Something you have (OTP token), 3) Something you are (Biometrics).</p>
+    </div>
+    
+    <div class="question">
+        <strong>Q6. What is Directory Service?</strong>
+        <p>Answer: A central repository storing identity information like users, groups, permissions. Examples: LDAP, Active Directory.</p>
+    </div>
+    
+    <div class="question">
+        <strong>Q7. Write short note on Accountability.</strong>
+        <p>Answer: Accountability ensures that every user action is traceable using logs, audit trails, unique IDs, and monitoring. It ensures non-repudiation and supports incident investigation.</p>
+    </div>
+    
+    <div class="page-break"></div>
+    
+    <!-- UNIT 5 -->
+    <div class="unit-header">
+        <h1 style="color: white; border: none; margin: 0;">UNIT 5 - INFORMATION SECURITY COMPLIANCE & RISK MANAGEMENT</h1>
+    </div>
+    
+    <h2>1. BUSINESS CONTINUITY PLANNING (BCP)</h2>
+    <div class="paragraph">
+        <p>Business Continuity Planning (BCP) is a proactive strategy that ensures an organization can continue its critical operations during and after a disruptive event. Disruptions may include natural disasters, cyber-attacks, power outages, hardware failures, or pandemics. BCP identifies essential business functions, the resources they depend on, and the steps required to restore operations within an acceptable timeframe. BCP focuses on maintaining business functionality, reducing downtime, and protecting organizational reputation and revenue.</p>
+    </div>
+    
+    <h3>Key Points</h3>
+    <ul>
+        <li>Ensures business continues during disruptions</li>
+        <li>Identifies critical functions and dependencies</li>
+        <li>Reduces operational downtime</li>
+        <li>Protects revenue and brand reputation</li>
+        <li>Includes policies, procedures, recovery strategies</li>
+    </ul>
+    
+    <h2>2. DISASTER RECOVERY (DR)</h2>
+    <div class="paragraph">
+        <p>Disaster Recovery is a subset of BCP focusing specifically on restoring IT systems, databases, servers, applications, and network infrastructure after a disaster. The primary goal of DR is to restore technical operations as quickly as possible. DR uses strategies such as data backups, failover systems, hot sites, cold sites, and cloud-based recovery environments. DR plans define Recovery Time Objective (RTO) and Recovery Point Objective (RPO), which represent how long recovery takes and how much data loss is acceptable.</p>
+    </div>
+    
+    <h3>Key Points</h3>
+    <ul>
+        <li>Focus on IT & infrastructure restoration</li>
+        <li>Includes backups, replication, failover</li>
+        <li>Defines RTO (time to recover) & RPO (acceptable data loss)</li>
+        <li>Uses hot, warm, cold sites</li>
+    </ul>
+    
+    <h2>3. CYBER LAWS</h2>
+    <div class="paragraph">
+        <p>Cyber Laws refer to legal frameworks that govern the use of technology, internet, data, and digital communications. These laws protect individuals, organizations, and governments from cybercrimes. They include regulations for data protection, privacy, identity theft, hacking, cyber fraud, intellectual property, and digital evidence. In India, major laws include the IT Act 2000 and its amendments such as Section 66 (Cybercrime), Section 43 (Data theft), and Section 67 (Obscenity).</p>
+    </div>
+    
+    <h3>Key Points</h3>
+    <ul>
+        <li>Legal framework for digital activities</li>
+        <li>Covers privacy, data protection, evidence, cybercrime</li>
+        <li>Indian laws: IT Act 2000, IT Amendment Act 2008</li>
+        <li>Includes penalties for hacking, fraud, identity theft</li>
+    </ul>
+    
+    <h2>4. INDO-US CYBER SECURITY RELATIONSHIP</h2>
+    <div class="paragraph">
+        <p>India and the United States share a strategic cyber security partnership focused on defending cyberspace, preventing cybercrimes, and ensuring safe digital environments. This partnership involves sharing threat intelligence, enhancing cyber defense infrastructure, cooperation between national agencies, and developing standards for critical infrastructure protection. Joint initiatives also focus on cyber workforce training, countering cyber terrorism, and strengthening cloud and data governance practices.</p>
+    </div>
+    
+    <h3>Key Points</h3>
+    <ul>
+        <li>India + US collaboration in cyber defense</li>
+        <li>Focus on threat intelligence sharing</li>
+        <li>Cyber workforce training and R&D</li>
+        <li>Protection of critical infrastructure</li>
+        <li>Cooperation on global cyber norms</li>
+    </ul>
+    
+    <h2>5. IT GOVERNANCE</h2>
+    <div class="paragraph">
+        <p>IT Governance ensures that IT resources, systems, and processes align with organizational goals while maintaining security, efficiency, and compliance. It provides a framework for decision-making, accountability, and performance monitoring in IT operations. Popular IT governance models include COBIT, ISO 38500, and ITIL. Governance ensures that IT investments deliver value while minimizing risks such as data breaches and process failures.</p>
+    </div>
+    
+    <h3>Key Points</h3>
+    <ul>
+        <li>Alignment of IT with business goals</li>
+        <li>Ensures responsible use of IT resources</li>
+        <li>Involves policies, standards, and accountability</li>
+        <li>Frameworks: COBIT, ITIL, ISO 38500</li>
+    </ul>
+    
+    <h2>6. RMF (RISK MANAGEMENT FRAMEWORK)</h2>
+    <div class="paragraph">
+        <p>The Risk Management Framework (RMF) provides a structured process to identify, assess, mitigate, and monitor risks in IT environments. RMF ensures ongoing risk visibility and compliance with standards such as NIST. It begins by categorizing information systems, selecting and implementing controls, assessing their effectiveness, authorizing the system, and monitoring controls continuously. RMF helps organizations maintain strong security posture and reduce vulnerabilities.</p>
+    </div>
+    
+    <h3>RMF Steps</h3>
+    <ul>
+        <li>Categorize → Select → Implement → Assess → Authorize → Monitor</li>
+        <li>Ensures continuous compliance</li>
+        <li>Based on NIST frameworks</li>
+    </ul>
+    
+    <h2>7. COMPLIANCE & SLA MANAGEMENT</h2>
+    <div class="paragraph">
+        <p>Compliance ensures that organizational practices follow laws, standards, and internal policies. SLA (Service Level Agreement) Management ensures that service providers meet the agreed performance, availability, and security requirements. Together, compliance and SLA management help organizations audit vendor performance, ensure accountability, and maintain service continuity. They are critical in cloud computing, outsourcing, and IT contract management.</p>
+    </div>
+    
+    <h3>Key Points</h3>
+    <ul>
+        <li>Compliance = following rules, standards</li>
+        <li>SLA defines service performance & uptime</li>
+        <li>Ensures vendor accountability</li>
+        <li>Essential for cloud & outsourced services</li>
+    </ul>
+    
+    <h2>8. RISK IDENTIFICATION, EVALUATION & MITIGATION</h2>
+    <div class="paragraph">
+        <p>Risk identification involves detecting potential threats like cyberattacks, system failures, insider threats, or data leaks. Risk evaluation determines the impact and likelihood of each risk. Mitigation includes selecting strategies such as risk avoidance, reduction, transference (insurance), or acceptance. These steps create a comprehensive risk profile that guides decision-making and resource allocation.</p>
+    </div>
+    
+    <h3>Key Points</h3>
+    <ul>
+        <li>Identify threats & vulnerabilities</li>
+        <li>Evaluate impact + probability</li>
+        <li>Mitigation strategies: avoid, reduce, transfer, accept</li>
+        <li>Forms the basis of risk management</li>
+    </ul>
+    
+    <h2>9. SECURITY AUDIT COMPLIANCE STANDARDS</h2>
+    
+    <h3>ISO/IEC 27001 – Information Security Management System (ISMS)</h3>
+    <div class="paragraph">
+        <p>ISO 27001 is an international standard defining best practices for Information Security Management Systems. It includes 114 controls grouped under 14 domains such as access management, asset security, cryptography, and operations security. It helps organizations systematically manage risks, protect information, and comply with global standards.</p>
+    </div>
+    
+    <h3>Key Points</h3>
+    <ul>
+        <li>Global ISMS standard</li>
+        <li>114 controls, 14 domains</li>
+        <li>Focus on confidentiality, integrity, availability</li>
+        <li>Required for many regulated industries</li>
+    </ul>
+    
+    <h3>PCI DSS – Payment Card Industry Data Security Standard</h3>
+    <div class="paragraph">
+        <p>PCI DSS is a mandatory compliance standard for organizations handling cardholder data. It includes strict controls for secure payment processing, encryption, anti-malware, logging, and network security. Banks, e-commerce platforms, and POS systems must comply with PCI DSS to prevent payment fraud.</p>
+    </div>
+    
+    <h3>Key Points</h3>
+    <ul>
+        <li>Mandatory for credit/debit card processing</li>
+        <li>12 core requirements</li>
+        <li>Prevents card data theft</li>
+        <li>Applies to merchants & payment gateways</li>
+    </ul>
+    
+    <h3>SOC (SOC 1, SOC 2, SOC 3)</h3>
+    <div class="paragraph">
+        <p>SOC reports evaluate the controls and security practices of service organizations. SOC 1 focuses on financial reporting controls, SOC 2 covers security, availability, integrity, confidentiality, and privacy, while SOC 3 is a public version of SOC 2 for customers. SOC ensures customers that services meet industry security standards.</p>
+    </div>
+    
+    <h3>Key Points</h3>
+    <ul>
+        <li>SOC 1: Financial data controls</li>
+        <li>SOC 2: Technical security + trust principles</li>
+        <li>SOC 3: Public, simplified SOC 2</li>
+        <li>Ensures vendor trustworthiness</li>
+    </ul>
+    
+    <h2>Unit 5 - Important Questions</h2>
+    <div class="question">
+        <strong>Q1. Define Business Continuity Planning and its importance.</strong>
+        <p>Answer: BCP ensures organizational operations continue during a disaster by identifying critical processes and defining recovery strategies. It reduces downtime, protects revenue, and maintains service continuity.</p>
+    </div>
+    
+    <div class="question">
+        <strong>Q2. Differentiate BCP and Disaster Recovery.</strong>
+        <p>Answer: BCP focuses on continuity of business processes. DR specifically restores IT systems and infrastructure. BCP is broader, DR is technical.</p>
+    </div>
+    
+    <div class="question">
+        <strong>Q3. What is IT Governance? Explain its components.</strong>
+        <p>Answer: IT Governance aligns IT resources with business objectives. Components include policies, risk management, process control, accountability, and performance evaluation using frameworks like COBIT/ITIL.</p>
+    </div>
+    
+    <div class="question">
+        <strong>Q4. Explain the NIST RMF process.</strong>
+        <p>Answer: Steps → Categorize → Select → Implement → Assess → Authorize → Monitor. Ensures systematic risk management and continuous security monitoring.</p>
+    </div>
+    
+    <div class="question">
+        <strong>Q5. What is PCI DSS? Why is it important?</strong>
+        <p>Answer: PCI DSS is a security standard for protecting payment card data. It prevents payment fraud and is mandatory for all merchants processing card transactions.</p>
+    </div>
+    
+    <div class="question">
+        <strong>Q6. What is SLA and why is SLA management important?</strong>
+        <p>Answer: SLA defines service expectations like uptime and performance. SLA management ensures vendors meet these commitments, maintaining continuity and trust.</p>
+    </div>
+    
+    <div style="text-align: center; margin-top: 50px; padding: 30px; background: #f7fafc; border-radius: 10px;">
+        <h2 style="color: #2c5282;">END OF STUDY NOTES</h2>
+        <p style="margin-top: 20px;">Complete Network Security Study Material</p>
+        <p>All 5 Units Covered</p>
+        <p style="margin-top: 30px; color: #666;">To convert to PDF: Press <strong>Ctrl+P</strong> (Windows) or <strong>Cmd+P</strong> (Mac)</p>
+        <p style="color: #666;">Then select "Save as PDF" from the printer options</p>
+    </div>
+    
+</body>
+</html>
